@@ -910,6 +910,139 @@
     background: rgba(255, 126, 149, 0.12);
   }
 
+  /* Constellation Sky Map (Mobile + Desktop) */
+  .constellation-box {
+    margin-top: 20px;
+    border-radius: var(--radius-md);
+    border: 1px solid rgba(255, 224, 155, 0.22);
+    background: linear-gradient(180deg, rgba(4, 10, 20, 0.88) 0%, rgba(8, 22, 36, 0.9) 65%, rgba(10, 32, 34, 0.9) 100%);
+    overflow: hidden;
+    box-shadow: inset 0 1px 0 rgba(255, 245, 214, 0.08), 0 14px 32px rgba(0, 0, 0, 0.35);
+  }
+
+  .constellation-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 14px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.03);
+  }
+
+  .constellation-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--gold-bright);
+  }
+
+  .constellation-count {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-soft);
+    background: rgba(245, 201, 107, 0.12);
+    border: 1px solid rgba(245, 201, 107, 0.26);
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+
+  .share-sky-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 11px;
+    border-radius: 999px;
+    border: 1px solid rgba(68, 209, 163, 0.4);
+    background: rgba(68, 209, 163, 0.12);
+    color: #98f5d6;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s, transform 0.16s;
+  }
+
+  .share-sky-btn:hover {
+    background: rgba(68, 209, 163, 0.22);
+    border-color: rgba(68, 209, 163, 0.65);
+  }
+
+  .share-sky-btn:active {
+    transform: scale(0.96);
+  }
+
+  .share-sky-btn svg {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+  }
+
+  .constellation-canvas-wrap {
+    position: relative;
+    width: 100%;
+    height: 290px;
+    touch-action: manipulation;
+  }
+
+  #constellation-canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+  }
+
+  .constellation-hint {
+    position: absolute;
+    left: 12px;
+    bottom: 10px;
+    font-size: 11.5px;
+    color: rgba(206, 222, 236, 0.72);
+    pointer-events: none;
+    background: rgba(4, 10, 20, 0.56);
+    padding: 4px 9px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .star-inspector {
+    padding: 12px 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(245, 201, 107, 0.05);
+    font-size: 13.5px;
+    color: #f6edd6;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-height: 54px;
+    justify-content: center;
+  }
+
+  .star-inspector-meta {
+    font-size: 11.5px;
+    color: var(--gold);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .star-inspector-empty {
+    color: var(--text-muted);
+    font-size: 13px;
+  }
+
+  @media (max-width: 720px) {
+    .constellation-canvas-wrap {
+      height: 250px;
+    }
+    .constellation-head {
+      padding: 11px 12px;
+    }
+  }
+
   /* Mood Checklist */
   .mood-meter {
     margin-bottom: 18px;
@@ -1187,6 +1320,182 @@
 
   .skip-btn:hover {
     color: var(--text-main);
+  }
+
+  /* Fireworks Celebration Popup Modal */
+  .fw-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 110;
+    background: rgba(2, 6, 14, 0.84);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.32s ease;
+  }
+
+  .fw-modal-backdrop.open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .fw-modal-card {
+    position: relative;
+    width: min(96vw, 960px);
+    height: min(86dvh, 660px);
+    min-height: 440px;
+    border-radius: 26px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 224, 155, 0.34);
+    background:
+      radial-gradient(ellipse 80% 55% at 50% 25%, rgba(245, 201, 107, 0.14), transparent 62%),
+      radial-gradient(ellipse 70% 50% at 20% 80%, rgba(255, 126, 149, 0.12), transparent 60%),
+      radial-gradient(ellipse 70% 50% at 85% 75%, rgba(68, 209, 163, 0.12), transparent 60%),
+      linear-gradient(180deg, #040914 0%, #071426 58%, #0a1f24 100%);
+    box-shadow: 0 32px 90px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 245, 214, 0.18);
+    transform: translateY(18px) scale(0.95);
+    transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .fw-modal-backdrop.open .fw-modal-card {
+    transform: translateY(0) scale(1);
+  }
+
+  #fw-modal-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    cursor: crosshair;
+    touch-action: manipulation;
+  }
+
+  .fw-close-x {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    z-index: 5;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 224, 155, 0.32);
+    background: rgba(8, 18, 30, 0.68);
+    color: #fff6de;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+  }
+
+  .fw-close-x:hover {
+    background: rgba(255, 126, 149, 0.28);
+    transform: scale(1.06);
+  }
+
+  .fw-overlay-text {
+    position: absolute;
+    top: 22px;
+    left: 20px;
+    right: 62px;
+    z-index: 4;
+    pointer-events: none;
+    text-align: center;
+    padding-left: 42px;
+  }
+
+  .fw-greeting-title {
+    font-size: clamp(1.5rem, 4.8vw, 2.85rem);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    background: linear-gradient(90deg, #fff6db, #f5c96b, #ff99ad, #8ef0d0, #fff6db);
+    background-size: 260% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shimmerGrad 5.5s linear infinite;
+    filter: drop-shadow(0 4px 18px rgba(0, 0, 0, 0.65));
+  }
+
+  .fw-greeting-sub {
+    margin-top: 6px;
+    font-size: clamp(0.84rem, 2.2vw, 0.98rem);
+    color: rgba(235, 240, 248, 0.86);
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
+  }
+
+  .fw-modal-controls {
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    bottom: 14px;
+    z-index: 5;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .fw-ctrl-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 9px 15px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 224, 155, 0.34);
+    background: rgba(10, 22, 34, 0.76);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: #fff6de;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+    transition: background 0.2s, border-color 0.2s, transform 0.16s;
+  }
+
+  .fw-ctrl-btn:hover {
+    background: rgba(245, 201, 107, 0.24);
+    border-color: rgba(245, 201, 107, 0.65);
+    transform: translateY(-1px);
+  }
+
+  .fw-ctrl-btn:active {
+    transform: scale(0.96);
+  }
+
+  .fw-ctrl-btn.primary {
+    background: linear-gradient(135deg, #f6cf73 0%, #dca43c 100%);
+    color: #161208;
+    border-color: transparent;
+  }
+
+  @media (max-width: 600px) {
+    .fw-modal-card {
+      width: 100%;
+      height: 84dvh;
+      border-radius: 22px;
+    }
+    .fw-overlay-text {
+      top: 18px;
+      left: 14px;
+      right: 54px;
+      padding-left: 10px;
+      text-align: left;
+    }
+    .fw-ctrl-btn {
+      padding: 8px 12px;
+      font-size: 12.5px;
+    }
   }
 
   /* Toast */
@@ -1501,6 +1810,35 @@
       </div>
     </form>
 
+    <div class="constellation-box" id="constellation-box">
+      <div class="constellation-head">
+        <div class="constellation-title">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2l2.4 7.2H22l-6.1 4.4 2.3 7.2-6.2-4.5-6.2 4.5 2.3-7.2L2 9.2h7.6L12 2z"/>
+          </svg>
+          <span>Карта созвездий 2027</span>
+          <span class="constellation-count" id="constellation-count">0 звёзд</span>
+        </div>
+        <button type="button" class="share-sky-btn" id="share-sky-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="18" cy="5" r="3"/>
+            <circle cx="6" cy="12" r="3"/>
+            <circle cx="18" cy="19" r="3"/>
+            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
+            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+          </svg>
+          <span>Поделиться небом</span>
+        </button>
+      </div>
+      <div class="constellation-canvas-wrap">
+        <canvas id="constellation-canvas" aria-label="Интерактивная карта созвездий желаний на 2027 год"></canvas>
+        <div class="constellation-hint" id="constellation-hint">Нажми на любую звезду, чтобы прочитать желание</div>
+      </div>
+      <div class="star-inspector" id="star-inspector" aria-live="polite">
+        <span class="star-inspector-empty">Добавь первое желание — оно зажжёт звезду на этой карте и появится у каждого, кому ты отправишь ссылку.</span>
+      </div>
+    </div>
+
     <div class="saved-wishes" id="saved-wishes"></div>
   </section>
 
@@ -1559,6 +1897,29 @@
     Сделано с теплом для друзей и близких · Новый 2027 год
   </footer>
 </main>
+
+<!-- Live Fireworks Celebration Popup Modal -->
+<div class="fw-modal-backdrop" id="fireworks-modal" role="dialog" aria-modal="true" aria-labelledby="fw-greeting-title">
+  <div class="fw-modal-card">
+    <canvas id="fw-modal-canvas" aria-label="Живой праздничный салют с сердцами, шарами и надписью 2027"></canvas>
+    <button type="button" class="fw-close-x" id="fw-close-x" aria-label="Закрыть окно салюта">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+        <line x1="18" y1="6" x2="6" y2="18"/>
+        <line x1="6" y1="6" x2="18" y2="18"/>
+      </svg>
+    </button>
+    <div class="fw-overlay-text">
+      <div class="fw-greeting-title" id="fw-greeting-title">С Новым 2027 годом!</div>
+      <div class="fw-greeting-sub">Нажимай в любую точку неба, чтобы запустить свой салют</div>
+    </div>
+    <div class="fw-modal-controls">
+      <button type="button" class="fw-ctrl-btn primary" id="fw-volley-btn">Ещё залп</button>
+      <button type="button" class="fw-ctrl-btn" id="fw-heart-btn">♥ Сердце</button>
+      <button type="button" class="fw-ctrl-btn" id="fw-text-btn">✨ 2027</button>
+      <button type="button" class="fw-ctrl-btn" id="fw-close-btn">Закрыть</button>
+    </div>
+  </div>
+</div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -2478,19 +2839,372 @@
     applyPersonalization();
   }
 
-  $("preview-fireworks-btn").addEventListener("click", () => {
-    previewMode = !previewMode;
-    syncHolidayUI();
-    if (previewMode) {
-      launchFirework(cw * 0.25);
-      launchFirework(cw * 0.55);
-      launchFirework(cw * 0.78);
-      if (soundEnabled) playChord([523.25, 659.25, 783.99, 1046.5], 0.07, 1.1);
-      showToast("Режим праздника включён! С салютом!");
-    } else {
-      updateCountdown();
-      showToast("Таймер снова на экране");
+  // ---------------- Live Fireworks Popup Modal (Hearts, Orbs/Balloons & 2027 Text) ----------------
+  const fwModal = $("fireworks-modal");
+  const fwCanvas = $("fw-modal-canvas");
+  const fwCtx = fwCanvas.getContext("2d");
+  let fwW = 0;
+  let fwH = 0;
+  let fwDpr = Math.min(window.devicePixelRatio || 1, 2);
+  let fwRunning = false;
+  let fwRaf = null;
+  let fwLastAuto = 0;
+  let fwRockets = [];
+  let fwParticles = [];
+  let fwBalloons = [];
+  let fwStars = [];
+
+  function updateFwGreeting() {
+    const clean = (guestName || "").trim();
+    $("fw-greeting-title").textContent = clean
+      ? `С Новым 2027 годом, ${clean}!`
+      : "С Новым 2027 годом!";
+  }
+
+  function resizeFwCanvas() {
+    const card = fwCanvas.parentElement;
+    const rect = card.getBoundingClientRect();
+    fwW = Math.max(280, Math.floor(rect.width));
+    fwH = Math.max(360, Math.floor(rect.height));
+    fwDpr = Math.min(window.devicePixelRatio || 1, 2);
+    fwCanvas.width = Math.floor(fwW * fwDpr);
+    fwCanvas.height = Math.floor(fwH * fwDpr);
+    fwCtx.setTransform(fwDpr, 0, 0, fwDpr, 0, 0);
+
+    if (fwStars.length === 0) {
+      for (let i = 0; i < 80; i++) {
+        fwStars.push({
+          rx: Math.random(),
+          ry: Math.random() * 0.85,
+          r: 0.6 + Math.random() * 1.4,
+          p: Math.random() * Math.PI * 2,
+          s: 0.012 + Math.random() * 0.025
+        });
+      }
     }
+  }
+
+  function spawnFwBalloon() {
+    const colors = [
+      "rgba(255, 198, 92, 0.78)",
+      "rgba(255, 126, 149, 0.76)",
+      "rgba(68, 209, 163, 0.74)",
+      "rgba(138, 216, 255, 0.74)",
+      "rgba(216, 166, 255, 0.74)"
+    ];
+    fwBalloons.push({
+      x: fwW * (0.08 + Math.random() * 0.84),
+      y: fwH + 34,
+      r: 13 + Math.random() * 15,
+      vy: 0.65 + Math.random() * 0.75,
+      sway: Math.random() * Math.PI * 2,
+      color: colors[Math.floor(Math.random() * colors.length)]
+    });
+  }
+
+  function sampleTextPoints(text) {
+    const off = document.createElement("canvas");
+    const ow = 320;
+    const oh = 120;
+    off.width = ow;
+    off.height = oh;
+    const octx = off.getContext("2d");
+    octx.clearRect(0, 0, ow, oh);
+    octx.fillStyle = "#fff";
+    octx.font = "800 84px system-ui, -apple-system, sans-serif";
+    octx.textAlign = "center";
+    octx.textBaseline = "middle";
+    octx.fillText(text, ow / 2, oh / 2);
+
+    const data = octx.getImageData(0, 0, ow, oh).data;
+    const pts = [];
+    const step = fwW < 520 ? 5 : 4;
+    for (let y = 0; y < oh; y += step) {
+      for (let x = 0; x < ow; x += step) {
+        if (data[(y * ow + x) * 4 + 3] > 140) {
+          pts.push({ dx: x - ow / 2, dy: y - oh / 2 });
+        }
+      }
+    }
+    return pts;
+  }
+
+  function burstPattern(x, y, type, hue) {
+    const baseHue = typeof hue === "number" ? hue : [42, 342, 160, 200, 282, 22][Math.floor(Math.random() * 6)];
+    if (type === "heart") {
+      const scale = fwW < 520 ? 5.2 : 6.8;
+      const count = 64;
+      for (let i = 0; i < count; i++) {
+        const t = (Math.PI * 2 * i) / count;
+        const hx = 16 * Math.pow(Math.sin(t), 3);
+        const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+        const speed = 0.088 + Math.random() * 0.025;
+        fwParticles.push({
+          x, y,
+          vx: hx * speed * (scale / 6),
+          vy: hy * speed * (scale / 6),
+          r: 2.2 + Math.random() * 1.4,
+          life: 1,
+          decay: 0.0085 + Math.random() * 0.006,
+          color: i % 3 === 0 ? "#ffe7a8" : `hsl(${342 + (i % 14)}, 96%, 72%)`,
+          gravity: 0.018
+        });
+      }
+    } else if (type === "ring") {
+      // Glowing concentric ornament/bauble rings
+      const rings = [2.2, 3.8, 5.1];
+      rings.forEach((spd, rIdx) => {
+        const n = 22 + rIdx * 8;
+        const col = rIdx === 0 ? "#fff6dc" : `hsl(${(baseHue + rIdx * 45) % 360}, 95%, 72%)`;
+        for (let i = 0; i < n; i++) {
+          const ang = (Math.PI * 2 * i) / n;
+          fwParticles.push({
+            x, y,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd,
+            r: 2.0 + (2 - rIdx) * 0.5,
+            life: 1,
+            decay: 0.01 + Math.random() * 0.007,
+            color: col,
+            gravity: 0.028
+          });
+        }
+      });
+    } else if (type === "text") {
+      const pts = sampleTextPoints("2027");
+      const sc = fwW < 520 ? 0.85 : 1.15;
+      pts.forEach((p, i) => {
+        fwParticles.push({
+          x: x + p.dx * sc,
+          y: y + p.dy * sc,
+          vx: (Math.random() - 0.5) * 0.55,
+          vy: (Math.random() - 0.5) * 0.55 - 0.25,
+          r: fwW < 520 ? 1.9 : 2.2,
+          life: 1,
+          decay: 0.0055 + Math.random() * 0.0045,
+          color: i % 4 === 0 ? "#ffffff" : (i % 2 === 0 ? "#ffd970" : "#96f7d6"),
+          gravity: 0.008
+        });
+      });
+    } else {
+      // Classic lush multi-color peony starburst
+      const count = 58 + Math.floor(Math.random() * 24);
+      const colors = [
+        `hsl(${baseHue}, 98%, 72%)`,
+        `hsl(${(baseHue + 34) % 360}, 95%, 78%)`,
+        "#fff7dd"
+      ];
+      for (let i = 0; i < count; i++) {
+        const ang = Math.random() * Math.PI * 2;
+        const spd = 1.2 + Math.random() * 5.2;
+        fwParticles.push({
+          x, y,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd,
+          r: 1.5 + Math.random() * 2.1,
+          life: 1,
+          decay: 0.0085 + Math.random() * 0.009,
+          color: colors[i % colors.length],
+          gravity: 0.042
+        });
+      }
+    }
+    playFireworkPop();
+  }
+
+  function launchFwRocket(tx, ty, type = "peony") {
+    const startX = typeof tx === "number" ? tx : fwW * (0.16 + Math.random() * 0.68);
+    const targetY = typeof ty === "number" ? ty : fwH * (0.24 + Math.random() * 0.34);
+    const hue = [42, 342, 160, 200, 282, 24][Math.floor(Math.random() * 6)];
+    fwRockets.push({
+      x: startX,
+      y: fwH + 10,
+      tx: startX,
+      ty: targetY,
+      vy: -(7.8 + Math.random() * 2.6),
+      hue,
+      type,
+      trail: []
+    });
+  }
+
+  function drawFwLoop(ts) {
+    if (!fwRunning) return;
+    fwCtx.fillStyle = "rgba(4, 10, 22, 0.24)";
+    fwCtx.fillRect(0, 0, fwW, fwH);
+
+    // Subtle twinkling stars
+    for (let i = 0; i < fwStars.length; i++) {
+      const s = fwStars[i];
+      s.p += s.s;
+      const a = 0.25 + (Math.sin(s.p) * 0.5 + 0.5) * 0.55;
+      fwCtx.fillStyle = `rgba(255, 248, 224, ${a.toFixed(3)})`;
+      fwCtx.beginPath();
+      fwCtx.arc(s.rx * fwW, s.ry * fwH, s.r, 0, Math.PI * 2);
+      fwCtx.fill();
+    }
+
+    // Floating festive glossy balloons/orbs
+    if (fwBalloons.length < 10 && Math.random() < 0.025) {
+      spawnFwBalloon();
+    }
+    for (let i = fwBalloons.length - 1; i >= 0; i--) {
+      const b = fwBalloons[i];
+      b.sway += 0.025;
+      b.y -= b.vy;
+      b.x += Math.sin(b.sway) * 0.55;
+      if (b.y < -48) {
+        fwBalloons.splice(i, 1);
+        continue;
+      }
+      fwCtx.save();
+      // String
+      fwCtx.strokeStyle = "rgba(255, 245, 214, 0.32)";
+      fwCtx.lineWidth = 1;
+      fwCtx.beginPath();
+      fwCtx.moveTo(b.x, b.y + b.r);
+      fwCtx.quadraticCurveTo(b.x + Math.sin(b.sway) * 6, b.y + b.r + 14, b.x, b.y + b.r + 28);
+      fwCtx.stroke();
+      // Glossy sphere
+      const bg = fwCtx.createRadialGradient(b.x - b.r * 0.32, b.y - b.r * 0.32, 1, b.x, b.y, b.r);
+      bg.addColorStop(0, "rgba(255, 255, 255, 0.92)");
+      bg.addColorStop(0.45, b.color);
+      bg.addColorStop(1, "rgba(10, 20, 32, 0.38)");
+      fwCtx.fillStyle = bg;
+      fwCtx.beginPath();
+      fwCtx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+      fwCtx.fill();
+      fwCtx.restore();
+    }
+
+    // Auto show cycling patterns
+    if (ts - fwLastAuto > 1200) {
+      const patterns = ["peony", "heart", "ring", "peony", "text"];
+      const nextType = patterns[Math.floor(Math.random() * patterns.length)];
+      if (nextType === "text") {
+        burstPattern(fwW * 0.5, fwH * 0.44, "text", 42);
+      } else {
+        launchFwRocket(undefined, undefined, nextType);
+      }
+      fwLastAuto = ts;
+    }
+
+    // Rockets
+    for (let i = fwRockets.length - 1; i >= 0; i--) {
+      const r = fwRockets[i];
+      r.trail.push({ x: r.x, y: r.y });
+      if (r.trail.length > 9) r.trail.shift();
+      r.y += r.vy;
+      r.vy += 0.065;
+      for (let j = 0; j < r.trail.length; j++) {
+        const pt = r.trail[j];
+        fwCtx.fillStyle = `hsla(${r.hue}, 96%, 80%, ${(j / r.trail.length) * 0.7})`;
+        fwCtx.beginPath();
+        fwCtx.arc(pt.x, pt.y, 2, 0, Math.PI * 2);
+        fwCtx.fill();
+      }
+      if (r.y <= r.ty || r.vy >= -0.4) {
+        burstPattern(r.x, r.y, r.type, r.hue);
+        fwRockets.splice(i, 1);
+      }
+    }
+
+    // Particles
+    for (let i = fwParticles.length - 1; i >= 0; i--) {
+      const p = fwParticles[i];
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += p.gravity;
+      p.vx *= 0.985;
+      p.life -= p.decay;
+      if (p.life <= 0) {
+        fwParticles.splice(i, 1);
+        continue;
+      }
+      fwCtx.save();
+      fwCtx.globalAlpha = Math.max(0, p.life);
+      fwCtx.fillStyle = p.color;
+      fwCtx.shadowColor = p.color;
+      fwCtx.shadowBlur = 10;
+      fwCtx.beginPath();
+      fwCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      fwCtx.fill();
+      fwCtx.restore();
+    }
+
+    fwRaf = requestAnimationFrame(drawFwLoop);
+  }
+
+  function openFireworksModal() {
+    updateFwGreeting();
+    fwModal.classList.add("open");
+    fwRunning = true;
+    fwRockets = [];
+    fwParticles = [];
+    fwBalloons = [];
+    resizeFwCanvas();
+    fwCtx.clearRect(0, 0, fwW, fwH);
+    for (let i = 0; i < 6; i++) spawnFwBalloon();
+    // Grand opening volley
+    burstPattern(fwW * 0.5, fwH * 0.43, "text", 42);
+    launchFwRocket(fwW * 0.25, fwH * 0.34, "heart");
+    launchFwRocket(fwW * 0.75, fwH * 0.34, "ring");
+    fwLastAuto = performance.now();
+    if (soundEnabled) playChord([523.25, 659.25, 783.99, 1046.5], 0.07, 1.2);
+    if (fwRaf) cancelAnimationFrame(fwRaf);
+    fwRaf = requestAnimationFrame(drawFwLoop);
+  }
+
+  function closeFireworksModal() {
+    fwRunning = false;
+    if (fwRaf) {
+      cancelAnimationFrame(fwRaf);
+      fwRaf = null;
+    }
+    fwModal.classList.remove("open");
+  }
+
+  $("preview-fireworks-btn").addEventListener("click", () => {
+    openFireworksModal();
+  });
+
+  $("fw-close-x").addEventListener("click", closeFireworksModal);
+  $("fw-close-btn").addEventListener("click", closeFireworksModal);
+  fwModal.addEventListener("click", (e) => {
+    if (e.target === fwModal) closeFireworksModal();
+  });
+
+  $("fw-volley-btn").addEventListener("click", () => {
+    launchFwRocket(fwW * 0.24, fwH * 0.32, "peony");
+    setTimeout(() => launchFwRocket(fwW * 0.5, fwH * 0.28, "ring"), 160);
+    setTimeout(() => launchFwRocket(fwW * 0.76, fwH * 0.32, "peony"), 300);
+    if (soundEnabled) playChord([587.33, 739.99, 880, 1174.66], 0.06, 0.9);
+  });
+
+  $("fw-heart-btn").addEventListener("click", () => {
+    burstPattern(fwW * 0.5, fwH * 0.44, "heart", 342);
+    if (soundEnabled) playChord([523.25, 659.25, 783.99, 987.77], 0.06, 0.95);
+  });
+
+  $("fw-text-btn").addEventListener("click", () => {
+    burstPattern(fwW * 0.5, fwH * 0.44, "text", 42);
+    if (soundEnabled) playChord([523.25, 659.25, 783.99, 1046.5], 0.065, 1.1);
+  });
+
+  fwCanvas.addEventListener("click", (e) => {
+    const rect = fwCanvas.getBoundingClientRect();
+    const mx = e.clientX - rect.left;
+    const my = e.clientY - rect.top;
+    const types = ["peony", "heart", "ring"];
+    burstPattern(mx, my, types[Math.floor(Math.random() * types.length)]);
+  });
+
+  window.addEventListener("resize", () => {
+    if (fwRunning) resizeFwCanvas();
+  });
+
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && fwRunning) closeFireworksModal();
   });
 
   $("more-fireworks-btn").addEventListener("click", () => {
@@ -2661,13 +3375,365 @@
     document.body.removeChild(ta);
   }
 
-  // ---------------- Time Capsule: Seal Wish into a Star ----------------
+  // ---------------- Time Capsule: Seal Wish into a Star + Constellation Map + Link Sharing ----------------
   const wishInput = $("user-wish-input");
+  const cCanvas = $("constellation-canvas");
+  const cCtx = cCanvas.getContext("2d");
+  let ccw = 0;
+  let cch = 0;
+  let cdpr = Math.min(window.devicePixelRatio || 1, 2);
+  let selectedStarId = null;
+  let cBgStars = [];
+  let cComets = [];
+  let cSparks = [];
+
+  function encodeWishesToHash(list) {
+    try {
+      const compact = list.slice(0, 20).map((w) => [
+        w.text,
+        w.author || "Гость",
+        w.date || "",
+        Math.round((typeof w.rx === "number" ? w.rx : 0.5) * 1000) / 1000,
+        Math.round((typeof w.ry === "number" ? w.ry : 0.5) * 1000) / 1000,
+        w.id || ""
+      ]);
+      const json = JSON.stringify(compact);
+      const utf8 = unescape(encodeURIComponent(json));
+      return btoa(utf8).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    } catch (e) {
+      return "";
+    }
+  }
+
+  function decodeWishesFromHash() {
+    try {
+      const rawHash = window.location.hash || "";
+      const match = rawHash.match(/wishes=([A-Za-z0-9\-_]+)/);
+      if (!match) return [];
+      let b64 = match[1].replace(/-/g, "+").replace(/_/g, "/");
+      while (b64.length % 4) b64 += "=";
+      const utf8 = atob(b64);
+      const json = decodeURIComponent(escape(utf8));
+      const parsed = JSON.parse(json);
+      if (!Array.isArray(parsed)) return [];
+      return parsed
+        .filter((arr) => Array.isArray(arr) && typeof arr[0] === "string" && arr[0].trim())
+        .map((arr, idx) => ({
+          text: arr[0].trim().slice(0, 220),
+          author: (typeof arr[1] === "string" && arr[1].trim()) ? arr[1].trim().slice(0, 28) : "Гость",
+          date: typeof arr[2] === "string" ? arr[2] : "",
+          rx: (typeof arr[3] === "number" && arr[3] >= 0.08 && arr[3] <= 0.92) ? arr[3] : (0.14 + ((idx * 0.21) % 0.72)),
+          ry: (typeof arr[4] === "number" && arr[4] >= 0.14 && arr[4] <= 0.84) ? arr[4] : (0.2 + ((idx * 0.19) % 0.56)),
+          id: (typeof arr[5] === "string" && arr[5]) ? arr[5] : ("shared_" + idx + "_" + arr[0].length)
+        }));
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function syncUrlHash() {
+    try {
+      if (sealedWishes.length === 0) {
+        if (window.location.hash.includes("wishes=")) {
+          window.history.replaceState(null, "", window.location.pathname + window.location.search);
+        }
+        return;
+      }
+      const encoded = encodeWishesToHash(sealedWishes);
+      if (encoded) {
+        window.history.replaceState(null, "", "#wishes=" + encoded);
+      }
+    } catch (e) {
+      // Ignore in restricted iframe history
+    }
+  }
+
+  function importSharedWishes() {
+    const incoming = decodeWishesFromHash();
+    if (incoming.length === 0) return;
+    const existingIds = new Set(sealedWishes.map((w) => w.id));
+    let added = 0;
+    incoming.forEach((w) => {
+      if (!existingIds.has(w.id)) {
+        sealedWishes.push(w);
+        existingIds.add(w.id);
+        added += 1;
+      }
+    });
+    if (sealedWishes.length > 20) sealedWishes = sealedWishes.slice(0, 20);
+    if (added > 0) {
+      store.set(KEYS.wishes, sealedWishes);
+      selectedStarId = sealedWishes[0].id;
+      setTimeout(() => {
+        showToast(`Загружено звёзд из ссылки: ${added} ✨`);
+      }, 650);
+    }
+  }
+
+  function buildShareUrl() {
+    const base = window.location.href.split("#")[0];
+    if (sealedWishes.length === 0) return base;
+    const encoded = encodeWishesToHash(sealedWishes);
+    return encoded ? `${base}#wishes=${encoded}` : base;
+  }
+
+  function resizeConstellationCanvas() {
+    const rect = cCanvas.parentElement.getBoundingClientRect();
+    ccw = Math.max(260, Math.floor(rect.width));
+    cch = Math.max(220, Math.floor(rect.height));
+    cdpr = Math.min(window.devicePixelRatio || 1, 2);
+    cCanvas.width = Math.floor(ccw * cdpr);
+    cCanvas.height = Math.floor(cch * cdpr);
+    cCtx.setTransform(cdpr, 0, 0, cdpr, 0, 0);
+
+    if (cBgStars.length === 0) {
+      for (let i = 0; i < 65; i++) {
+        cBgStars.push({
+          rx: Math.random(),
+          ry: Math.random(),
+          r: 0.6 + Math.random() * 1.2,
+          phase: Math.random() * Math.PI * 2,
+          speed: 0.01 + Math.random() * 0.025
+        });
+      }
+    }
+  }
+
+  function mapStarPos(w, idx) {
+    const rx = typeof w.rx === "number" ? w.rx : (0.14 + ((idx * 0.21) % 0.72));
+    // Normalize ry nicely into the constellation map box (16%..82%)
+    const rawRy = typeof w.ry === "number" ? w.ry : 0.4;
+    const ry = rawRy < 0.36 ? (0.18 + (rawRy / 0.36) * 0.6) : Math.min(0.82, Math.max(0.18, rawRy));
+    return {
+      x: (0.09 + Math.min(0.91, Math.max(0.09, rx)) * 0.82) * ccw,
+      y: ry * cch
+    };
+  }
+
+  function spawnMapBurst(x, y, count = 18) {
+    for (let i = 0; i < count; i++) {
+      const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.35;
+      const spd = 0.8 + Math.random() * 2.6;
+      cSparks.push({
+        x, y,
+        vx: Math.cos(ang) * spd,
+        vy: Math.sin(ang) * spd,
+        r: 1.1 + Math.random() * 1.8,
+        life: 1,
+        decay: 0.02 + Math.random() * 0.02
+      });
+    }
+  }
+
+  function renderStarInspector() {
+    const box = $("star-inspector");
+    const countEl = $("constellation-count");
+    countEl.textContent = `${sealedWishes.length} ${pluralRu(sealedWishes.length, "звезда", "звезды", "звёзд")}`;
+
+    if (sealedWishes.length === 0) {
+      box.innerHTML = `<span class="star-inspector-empty">Добавь первое желание — оно зажжёт звезду на этой карте и появится у каждого, кому ты отправишь ссылку.</span>`;
+      $("constellation-hint").style.display = "none";
+      return;
+    }
+
+    $("constellation-hint").style.display = "block";
+    const star = sealedWishes.find((w) => w.id === selectedStarId) || sealedWishes[0];
+    selectedStarId = star.id;
+    const author = star.author || "Гость";
+    box.innerHTML = `
+      <div class="star-inspector-meta">
+        <span>★ ${escapeHtml(author)}</span>
+        ${star.date ? `<span>· ${escapeHtml(star.date)}</span>` : ""}
+      </div>
+      <div>${escapeHtml(star.text)}</div>
+    `;
+  }
+
+  function drawConstellationMap() {
+    cCtx.clearRect(0, 0, ccw, cch);
+
+    // Subtle background micro-stars
+    for (let i = 0; i < cBgStars.length; i++) {
+      const s = cBgStars[i];
+      s.phase += s.speed;
+      const a = 0.2 + (Math.sin(s.phase) * 0.5 + 0.5) * 0.5;
+      cCtx.fillStyle = `rgba(220, 236, 255, ${a.toFixed(3)})`;
+      cCtx.beginPath();
+      cCtx.arc(s.rx * ccw, s.ry * cch, s.r, 0, Math.PI * 2);
+      cCtx.fill();
+    }
+
+    // Soft nebula glow
+    const neb = cCtx.createRadialGradient(ccw * 0.5, cch * 0.48, 8, ccw * 0.5, cch * 0.48, Math.max(ccw, cch) * 0.55);
+    neb.addColorStop(0, "rgba(245, 201, 107, 0.09)");
+    neb.addColorStop(0.5, "rgba(68, 209, 163, 0.05)");
+    neb.addColorStop(1, "rgba(0, 0, 0, 0)");
+    cCtx.fillStyle = neb;
+    cCtx.fillRect(0, 0, ccw, cch);
+
+    // Constellation points & connecting lines
+    const pts = sealedWishes.map((w, idx) => ({ w, ...mapStarPos(w, idx) }));
+    if (pts.length >= 2) {
+      cCtx.save();
+      cCtx.strokeStyle = "rgba(245, 201, 107, 0.38)";
+      cCtx.lineWidth = 1.4;
+      cCtx.setLineDash([5, 5]);
+      cCtx.beginPath();
+      cCtx.moveTo(pts[0].x, pts[0].y);
+      for (let i = 1; i < pts.length; i++) {
+        cCtx.lineTo(pts[i].x, pts[i].y);
+      }
+      cCtx.stroke();
+      cCtx.restore();
+    }
+
+    // Draw each wish star
+    const nowSec = performance.now() * 0.003;
+    for (let i = 0; i < pts.length; i++) {
+      const p = pts[i];
+      const isSelected = p.w.id === selectedStarId;
+      const pulse = Math.sin(nowSec + i * 1.3) * 0.5 + 0.5;
+      const halo = (isSelected ? 22 : 13) + pulse * 5;
+
+      const grad = cCtx.createRadialGradient(p.x, p.y, 0, p.x, p.y, halo);
+      grad.addColorStop(0, "rgba(255, 250, 224, 0.98)");
+      grad.addColorStop(0.35, isSelected ? "rgba(68, 209, 163, 0.65)" : "rgba(245, 201, 107, 0.55)");
+      grad.addColorStop(1, "rgba(245, 201, 107, 0)");
+      cCtx.fillStyle = grad;
+      cCtx.beginPath();
+      cCtx.arc(p.x, p.y, halo, 0, Math.PI * 2);
+      cCtx.fill();
+
+      if (isSelected) {
+        cCtx.strokeStyle = "rgba(152, 245, 214, 0.85)";
+        cCtx.lineWidth = 1.5;
+        cCtx.beginPath();
+        cCtx.arc(p.x, p.y, 11 + pulse * 2.5, 0, Math.PI * 2);
+        cCtx.stroke();
+      }
+
+      // Cross flare
+      const fl = isSelected ? 8.5 : 5.5 + pulse * 1.5;
+      cCtx.strokeStyle = "#fff7dd";
+      cCtx.lineWidth = isSelected ? 1.6 : 1.1;
+      cCtx.beginPath();
+      cCtx.moveTo(p.x - fl, p.y);
+      cCtx.lineTo(p.x + fl, p.y);
+      cCtx.moveTo(p.x, p.y - fl);
+      cCtx.lineTo(p.x, p.y + fl);
+      cCtx.stroke();
+
+      // Tiny author label beneath star
+      const label = (p.w.author || "Гость").slice(0, 14);
+      cCtx.font = isSelected ? "600 11.5px system-ui, -apple-system, sans-serif" : "500 10.5px system-ui, -apple-system, sans-serif";
+      cCtx.textAlign = "center";
+      cCtx.fillStyle = isSelected ? "#98f5d6" : "rgba(244, 246, 249, 0.78)";
+      cCtx.fillText(label, p.x, p.y + 18);
+    }
+
+    // Animated shooting comets inside constellation map
+    for (let i = cComets.length - 1; i >= 0; i--) {
+      const c = cComets[i];
+      c.t += 0.032;
+      const t = Math.min(1, c.t);
+      const ease = 1 - Math.pow(1 - t, 3);
+      const x = c.sx + (c.tx - c.sx) * ease + Math.sin(t * Math.PI) * 18;
+      const y = c.sy + (c.ty - c.sy) * ease - Math.sin(t * Math.PI) * 26;
+      c.trail.push({ x, y });
+      if (c.trail.length > 14) c.trail.shift();
+
+      for (let j = 0; j < c.trail.length; j++) {
+        const pt = c.trail[j];
+        const a = (j / c.trail.length) * 0.9;
+        cCtx.fillStyle = `rgba(255, 229, 158, ${a})`;
+        cCtx.beginPath();
+        cCtx.arc(pt.x, pt.y, 1.3 + (j / c.trail.length) * 3.2, 0, Math.PI * 2);
+        cCtx.fill();
+      }
+
+      if (t >= 1) {
+        spawnMapBurst(c.tx, c.ty, 20);
+        selectedStarId = c.id;
+        renderStarInspector();
+        cComets.splice(i, 1);
+      }
+    }
+
+    // Map burst sparks
+    for (let i = cSparks.length - 1; i >= 0; i--) {
+      const sp = cSparks[i];
+      sp.x += sp.vx;
+      sp.y += sp.vy;
+      sp.life -= sp.decay;
+      if (sp.life <= 0) {
+        cSparks.splice(i, 1);
+        continue;
+      }
+      cCtx.fillStyle = `rgba(255, 229, 158, ${sp.life.toFixed(3)})`;
+      cCtx.beginPath();
+      cCtx.arc(sp.x, sp.y, sp.r, 0, Math.PI * 2);
+      cCtx.fill();
+    }
+
+    requestAnimationFrame(drawConstellationMap);
+  }
+
+  cCanvas.addEventListener("click", (e) => {
+    if (sealedWishes.length === 0) return;
+    const rect = cCanvas.getBoundingClientRect();
+    const mx = e.clientX - rect.left;
+    const my = e.clientY - rect.top;
+    let closest = null;
+    let bestDist = 34;
+    sealedWishes.forEach((w, idx) => {
+      const pos = mapStarPos(w, idx);
+      const d = Math.hypot(mx - pos.x, my - pos.y);
+      if (d < bestDist) {
+        bestDist = d;
+        closest = { w, pos };
+      }
+    });
+    if (closest) {
+      selectedStarId = closest.w.id;
+      renderStarInspector();
+      spawnMapBurst(closest.pos.x, closest.pos.y, 12);
+      playChime(1046.5, 0.55, 0.08);
+    }
+  });
+
+  $("share-sky-btn").addEventListener("click", () => {
+    const url = buildShareUrl();
+    const msg = sealedWishes.length > 0
+      ? "Ссылка с картой созвездий скопирована! Отправь её друзьям — они увидят все звёзды."
+      : "Ссылка скопирована! Добавь желание, чтобы оно тоже попало на карту.";
+
+    if (navigator.share && /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)) {
+      navigator.share({
+        title: "Карта созвездий 2027",
+        text: "Посмотри звёзды с желаниями на 2027 год и добавь свою!",
+        url
+      }).catch(() => {
+        copyShareUrl(url, msg);
+      });
+    } else {
+      copyShareUrl(url, msg);
+    }
+  });
+
+  function copyShareUrl(url, msg) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(() => showToast(msg)).catch(() => fallbackCopy(url, () => showToast(msg)));
+    } else {
+      fallbackCopy(url, () => showToast(msg));
+    }
+  }
+
   wishInput.addEventListener("input", () => {
-    $("char-hint").textContent = `Хранится только на твоём устройстве · ${wishInput.value.length} / 220`;
+    $("char-hint").textContent = `Хранится локально + в ссылке «Поделиться» · ${wishInput.value.length} / 220`;
   });
 
   function renderSavedWishes() {
+    renderStarInspector();
     const wrap = $("saved-wishes");
     if (sealedWishes.length === 0) {
       wrap.innerHTML = "";
@@ -2676,12 +3742,12 @@
     wrap.innerHTML =
       `<div class="saved-wishes-title">★ Твои звёзды на небе 2027 (${sealedWishes.length})</div>` +
       sealedWishes.map((w) => `
-        <div class="star-wish-item">
+        <div class="star-wish-item" data-focus="${escapeHtml(w.id)}" style="cursor:pointer;">
           <div class="star-wish-content">
             <span class="star-dot" aria-hidden="true"></span>
             <div>
               <div>${escapeHtml(w.text)}</div>
-              <div class="star-wish-meta">Запечатано: ${escapeHtml(w.date)}</div>
+              <div class="star-wish-meta">${escapeHtml(w.author || "Гость")} · ${escapeHtml(w.date)}</div>
             </div>
           </div>
           <button type="button" class="star-del-btn" data-id="${escapeHtml(w.id)}" aria-label="Удалить желание">
@@ -2693,11 +3759,27 @@
         </div>
       `).join("");
 
+    wrap.querySelectorAll(".star-wish-item").forEach((row) => {
+      row.addEventListener("click", (e) => {
+        if (e.target.closest(".star-del-btn")) return;
+        selectedStarId = row.dataset.focus;
+        renderStarInspector();
+        const idx = sealedWishes.findIndex((it) => it.id === selectedStarId);
+        if (idx !== -1) {
+          const pos = mapStarPos(sealedWishes[idx], idx);
+          spawnMapBurst(pos.x, pos.y, 14);
+        }
+        $("constellation-box").scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+    });
+
     wrap.querySelectorAll(".star-del-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         const id = btn.dataset.id;
         sealedWishes = sealedWishes.filter((item) => item.id !== id);
+        if (selectedStarId === id) selectedStarId = sealedWishes[0] ? sealedWishes[0].id : null;
         store.set(KEYS.wishes, sealedWishes);
+        syncUrlHash();
         syncWishStars();
         renderSavedWishes();
         showToast("Звезда убрана");
@@ -2714,24 +3796,47 @@
       return;
     }
 
-    const id = "w_" + Date.now() + "_" + Math.floor(Math.random() * 1000);
-    const rx = 0.1 + Math.random() * 0.8;
-    const ry = 0.1 + Math.random() * 0.3;
-    const nowStr = new Date().toLocaleDateString("ru-RU", { day: "numeric", month: "long", year: "numeric" });
+    const id = "w_" + Date.now().toString(36) + "_" + Math.floor(Math.random() * 999);
+    const rx = 0.14 + Math.random() * 0.72;
+    const ry = 0.18 + Math.random() * 0.62;
+    const nowStr = new Date().toLocaleDateString("ru-RU", { day: "numeric", month: "short", year: "numeric" });
+    const author = (guestName || "").trim() || "Гость";
 
-    sealedWishes.unshift({ id, text: val, date: nowStr, rx, ry });
-    if (sealedWishes.length > 10) sealedWishes = sealedWishes.slice(0, 10);
+    sealedWishes.unshift({ id, text: val, author, date: nowStr, rx, ry });
+    if (sealedWishes.length > 20) sealedWishes = sealedWishes.slice(0, 20);
     store.set(KEYS.wishes, sealedWishes);
+    syncUrlHash();
 
+    // Background sky comet
     const btnRect = $("seal-wish-btn").getBoundingClientRect();
-    launchWishComet(btnRect.left + btnRect.width / 2, btnRect.top + btnRect.height / 2, rx, ry, id);
+    launchWishComet(btnRect.left + btnRect.width / 2, btnRect.top + btnRect.height / 2, rx, 0.12 + (ry * 0.24), id);
+
+    // Constellation map comet (always visible on mobile & desktop!)
+    const targetPos = mapStarPos(sealedWishes[0], 0);
+    cComets.push({
+      sx: ccw * 0.5,
+      sy: cch + 10,
+      tx: targetPos.x,
+      ty: targetPos.y,
+      t: 0,
+      id,
+      trail: []
+    });
+
+    selectedStarId = id;
     playChord([523.25, 659.25, 783.99, 1046.5, 1318.5], 0.065, 1.15);
 
     wishInput.value = "";
-    $("char-hint").textContent = "Хранится только на твоём устройстве · 0 / 220";
+    $("char-hint").textContent = "Хранится локально + в ссылке «Поделиться» · 0 / 220";
     renderSavedWishes();
-    showToast("Желание улетело в небо и стало звездой!");
+    $("constellation-box").scrollIntoView({ behavior: "smooth", block: "center" });
+    showToast("Желание улетело на карту созвездий!");
   });
+
+  window.addEventListener("resize", resizeConstellationCanvas);
+  importSharedWishes();
+  resizeConstellationCanvas();
+  requestAnimationFrame(drawConstellationMap);
 
   // ---------------- Mood Checklist ----------------
   function renderChecklist() {
