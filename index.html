@@ -3470,6 +3470,94 @@
     }
   }
 
+  // ---------------- Shared Cloud Sky (Supabase REST API) ----------------
+  const SUPABASE_REST_URL = "https://xqtjxetmtjdiljxrexwi.supabase.co/rest/v1/wishes";
+  const SUPABASE_KEY = "sb_publishable_D4OtCjV1Muii75smZMuwiA_Y3DD0ijI";
+  let cloudSynced = false;
+
+  async function loadCloudWishes(silent = true) {
+    try {
+      const url = `${SUPABASE_REST_URL}?select=id,text,author,date,rx,ry,created_at&order=created_at.desc&limit=50`;
+      const res = await fetch(url, {
+        method: "GET",
+        headers: {
+          "apikey": SUPABASE_KEY,
+          "Authorization": "Bearer " + SUPABASE_KEY
+        }
+      });
+      if (!res.ok) return;
+      const rows = await res.json();
+      if (!Array.isArray(rows)) return;
+
+      const byId = new Map();
+      // Keep cloud rows first (authoritative shared order)
+      rows.forEach((r, idx) => {
+        if (!r || !r.id || typeof r.text !== "string") return;
+        byId.set(r.id, {
+          id: r.id,
+          text: r.text.slice(0, 220),
+          author: (typeof r.author === "string" && r.author.trim()) ? r.author.trim().slice(0, 28) : "Гость",
+          date: typeof r.date === "string" ? r.date : "",
+          rx: (typeof r.rx === "number" && r.rx >= 0 && r.rx <= 1) ? r.rx : (0.14 + ((idx * 0.21) % 0.72)),
+          ry: (typeof r.ry === "number" && r.ry >= 0 && r.ry <= 1) ? r.ry : (0.18 + ((idx * 0.17) % 0.62)),
+          cloud: true
+        });
+      });
+
+      const prevCount = sealedWishes.length;
+      // Preserve any local wishes not yet in cloud
+      sealedWishes.forEach((w) => {
+        if (w && w.id && !byId.has(w.id)) {
+          byId.set(w.id, w);
+        }
+      });
+
+      sealedWishes = Array.from(byId.values()).slice(0, 50);
+      store.set(KEYS.wishes, sealedWishes);
+      cloudSynced = true;
+      syncWishStars();
+      renderSavedWishes();
+
+      if (!silent && sealedWishes.length > prevCount) {
+        showToast(`Общее небо загружено: ${sealedWishes.length} звёзд ✨`);
+      }
+    } catch (e) {
+      // Offline or blocked preview: stay seamlessly on localStorage
+    }
+  }
+
+  async function saveWishToCloud(wishObj) {
+    try {
+      const res = await fetch(SUPABASE_REST_URL, {
+        method: "POST",
+        headers: {
+          "apikey": SUPABASE_KEY,
+          "Authorization": "Bearer " + SUPABASE_KEY,
+          "Content-Type": "application/json",
+          "Prefer": "return=minimal"
+        },
+        body: JSON.stringify({
+          id: wishObj.id,
+          text: wishObj.text,
+          author: wishObj.author || "Гость",
+          date: wishObj.date || "",
+          rx: wishObj.rx,
+          ry: wishObj.ry
+        })
+      });
+      if (res.ok) {
+        cloudSynced = true;
+        wishObj.cloud = true;
+        showToast("Звезда сохранена в общем небе для всех! ✨");
+        return true;
+      }
+    } catch (e) {
+      // Fallback gracefully
+    }
+    showToast("Звезда сохранена на устройстве (проверь интернет)");
+    return false;
+  }
+
   function buildShareUrl() {
     const base = window.location.href.split("#")[0];
     if (sealedWishes.length === 0) return base;
@@ -3729,7 +3817,7 @@
   }
 
   wishInput.addEventListener("input", () => {
-    $("char-hint").textContent = `Хранится локально + в ссылке «Поделиться» · ${wishInput.value.length} / 220`;
+    $("char-hint").textContent = `Сохраняется в общем небе для всех · ${wishInput.value.length} / 220`;
   });
 
   function renderSavedWishes() {
@@ -3782,7 +3870,7 @@
         syncUrlHash();
         syncWishStars();
         renderSavedWishes();
-        showToast("Звезда убрана");
+        showToast("Звезда скрыта на этом устройстве");
       });
     });
   }
@@ -3802,10 +3890,12 @@
     const nowStr = new Date().toLocaleDateString("ru-RU", { day: "numeric", month: "short", year: "numeric" });
     const author = (guestName || "").trim() || "Гость";
 
-    sealedWishes.unshift({ id, text: val, author, date: nowStr, rx, ry });
-    if (sealedWishes.length > 20) sealedWishes = sealedWishes.slice(0, 20);
+    const newWish = { id, text: val, author, date: nowStr, rx, ry };
+    sealedWishes.unshift(newWish);
+    if (sealedWishes.length > 50) sealedWishes = sealedWishes.slice(0, 50);
     store.set(KEYS.wishes, sealedWishes);
     syncUrlHash();
+    saveWishToCloud(newWish);
 
     // Background sky comet
     const btnRect = $("seal-wish-btn").getBoundingClientRect();
@@ -3827,7 +3917,7 @@
     playChord([523.25, 659.25, 783.99, 1046.5, 1318.5], 0.065, 1.15);
 
     wishInput.value = "";
-    $("char-hint").textContent = "Хранится локально + в ссылке «Поделиться» · 0 / 220";
+    $("char-hint").textContent = "Сохраняется в общем небе для всех · 0 / 220";
     renderSavedWishes();
     $("constellation-box").scrollIntoView({ behavior: "smooth", block: "center" });
     showToast("Желание улетело на карту созвездий!");
@@ -3837,6 +3927,8 @@
   importSharedWishes();
   resizeConstellationCanvas();
   requestAnimationFrame(drawConstellationMap);
+  loadCloudWishes(true);
+  setInterval(() => loadCloudWishes(true), 20000);
 
   // ---------------- Mood Checklist ----------------
   function renderChecklist() {
